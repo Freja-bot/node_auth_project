@@ -1,6 +1,6 @@
 <h1>Register form</h1>
 
-<form>
+<form action="/">
     <label for="username-field">Username</label><br>
     <input id="username-field" type="text" required value="YourDisplayName"><br>
     <label for="email-field">Username</label><br>

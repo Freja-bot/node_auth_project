@@ -1,13 +1,20 @@
 import express from "express"
+import router from "./routers/accountRouter.js";
 
 const app = express();
 
-app.get("/", (req, res) => {
-    res.send({data: "front page"});
+
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "http://localhost:5173");
+    res.header("Access-Control-Allow-Headers", "Origin, X-request-With, Content-Type, Accept")
+    next();
 });
+app.use(express.json());
+
+app.use(router);
+
 
 const PORT = process.env.PORT ?? 8080;
-
 app.listen(PORT, (err) => {
     if(err){
         console.log(`Error: Starting the server with port: ${PORT}`)

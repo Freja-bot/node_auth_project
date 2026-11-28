@@ -21,7 +21,8 @@
     "dev": "cross-env PORT=8080 nodemon app.js"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "helmet": "^8.3.0"
   },
   "devDependencies": {
     "cross-env": "^10.1.0"

@@ -1,9 +1,10 @@
 import express from "express";
 import router from "./routers/accountRouter.js";
+import helmet from "helmet";
 
 const app = express();
 
-
+app.use(helmet());
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", "http://localhost:5173");
     res.header("Access-Control-Allow-Headers", "Origin, X-request-With, Content-Type, Accept");

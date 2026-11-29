@@ -12,7 +12,8 @@ router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule
 });
 
 function emptyFieldRule(req, res, next) {
-    if(!req.body.data.username || !req.body.data.email || !req.body.data.password || !req.body.data.repeatPassword){
+    const { username, email, password, repeatPassword } = req.body.data ?? {};
+    if(!username || !email || !password || !repeatPassword){
         res.send({data: false});
     }else{
         next();

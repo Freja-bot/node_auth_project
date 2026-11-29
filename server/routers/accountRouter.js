@@ -29,7 +29,7 @@ function repeatPasswordRule(req, res, next) {
 
 function validCharacterRule(req, res, next){
     const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{10,}$/;
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[a-zA-Z\d!@#$%^&*]{10,}$/;
     const usernamePattern = /^[a-zA-Z][a-zA-Z0-9_]{2,39}$/;
     if(!req.body.data.username.match(usernamePattern) || !req.body.data.email.match(emailPattern) || !req.body.data.password.match(passwordPattern)){
         res.send({data: false});

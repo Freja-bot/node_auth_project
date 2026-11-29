@@ -4,10 +4,14 @@ import { registerAccount, getAccounts } from "../utils/accountService.js";
 const router = Router();
 
 router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule, (req, res) => {
-    if(registerAccount(req.body.data)){
-        res.send({data: true});
-    }else{
-        res.send({data: false});
+    try{
+        registerAccount(req.body.data);
+         res.send({data: true});
+    }catch(err){
+        res.status(409).send({data: {
+            isRegistered: false,
+            errorMessages: [err]
+        }});
     }
 });
 

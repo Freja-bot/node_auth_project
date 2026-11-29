@@ -4,6 +4,8 @@
     let password = $state("password");
     let repeatPassword = $state("repeat password");
 
+    let errorMessages = $state([]);
+
     async function register(event){
         event.preventDefault();
         const response = await fetch("http://localhost:8080/api/users", {
@@ -14,15 +16,22 @@
             body: JSON.stringify({data: { username, email, password, repeatPassword }})
         });
         const result = await response.json();
-        console.log(result);
+        if(!result.data.isRegistered){
+            errorMessages = result.data.errorMessages;
+        }else{
+            errorMessages = ["success"];
+        }
     }
 </script>
 
 <h1>Register form</h1>
+{#each errorMessages as errorMessage}
+    <p>{errorMessage}</p>
+{/each}
 
 <form onsubmit={register} >
     <label for="username-field">Username</label><br>
-    <input bind:value={username} id="username-field" type="text"><br>
+    <input bind:value={username} id="username-field" type="text" required><br>
     <label for="email-field">Username</label><br>
     <input bind:value={email} id="email-field" type="email" required><br>
     <label for="password-field">Password</label><br>

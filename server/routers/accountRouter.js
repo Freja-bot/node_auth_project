@@ -6,7 +6,7 @@ const router = Router();
 router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule, async (req, res) => {
     try{
         await registerAccount(req.body.data);
-         res.send({data: true});
+         res.status(201).send({data: {isRegistered: true}});
     }catch(err){
         res.status(409).send({data: {
             isRegistered: false,

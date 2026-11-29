@@ -3,9 +3,9 @@ import { registerAccount, getAccounts } from "../utils/accountService.js";
 
 const router = Router();
 
-router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule, (req, res) => {
+router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule, async (req, res) => {
     try{
-        registerAccount(req.body.data);
+        await registerAccount(req.body.data);
          res.send({data: true});
     }catch(err){
         res.status(409).send({data: {

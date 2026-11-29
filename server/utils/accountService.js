@@ -2,16 +2,22 @@ const userDatabase = [{
     id: 1,
     username: "Freja",
     email: "freja@email.com",
-    password: "secret"
+    password: "$2b$14$q9ZsubLtqbCvHVGsx/i1cO9mBAfhMylFqkpBUJ0s21yzlSm6jC77m" // Secret123!
 }];
 
-export function registerAccount(registrationData) {
-    if(getAccountByUsername(registrationData.username) !== undefined){
-        throw `An account with the username "${registrationData.username}", already exists.`
+import bcrypt from "bcrypt";
+
+export async function registerAccount(registrationData) {
+    const { username, email, password } = registrationData;
+    if(getAccountByUsername(username) !== undefined){
+        throw `An account with the username "${username}", already exists.`
     }
-    registrationData.id = genreateId();
-    delete registrationData.repeatPassword
-    userDatabase.push(registrationData);
+    userDatabase.push({
+        id: genreateId(),
+        username,
+        email,
+        password: await bcrypt.hash(password, 14)
+    });
 }
 
 export function getAccounts(){

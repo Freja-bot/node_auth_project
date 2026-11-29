@@ -13,8 +13,24 @@ router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule
 
 function emptyFieldRule(req, res, next) {
     const { username, email, password, repeatPassword } = req.body.data ?? {};
-    if(!username || !email || !password || !repeatPassword){
-        res.send({data: false});
+    const errorMessages = [];
+    if (!username){
+        errorMessages.push("The field 'username' is missing or empty");
+    }
+    if (!email){
+        errorMessages.push("The field 'email' is missing or empty");
+    }
+    if (!password){
+        errorMessages.push("The field 'password' is missing or empty");
+    }
+    if (!repeatPassword){
+        errorMessages.push("The field 'repeatPassword' is missing or empty");
+    }
+    if(errorMessages.length !== 0){
+        res.send({data: {
+            isRegistered: false,
+            errorMessages: errorMessages
+        }});
     }else{
         next();
     }

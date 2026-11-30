@@ -1,5 +1,5 @@
 import Router from "express"
-import { registerAccount, getAccounts } from "../utils/accountService.js";
+import { registerAccount, getAccounts, loginAccount } from "../utils/accountService.js";
 
 const router = Router();
 
@@ -78,5 +78,39 @@ function validCharacterRule(req, res, next){
 router.get("/api/users", (req, res) => {
     res.send({data: getAccounts()})
 });
+
+router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
+    try {
+        const profile = await loginAccount(req.body.data);
+        res.status(201).send({data: {
+            isLoggedIn: true,
+            profile: profile
+        }});
+    }catch(err){
+        res.status(404).send({data: {
+            isLoggedIn: false,
+            errorMessages: [err]
+        }});
+    }
+});
+
+function emptyFieldLoginRule(req, res, next) {
+    const { username, password } = req.body.data ?? {};
+    const errorMessages = [];
+    if (!username){
+        errorMessages.push("The field 'username' is missing or empty.");
+    }
+    if (!password){
+        errorMessages.push("The field 'password' is missing or empty.");
+    }
+    if(errorMessages.length !== 0){
+        res.send({data: {
+            isRegistered: false,
+            errorMessages: errorMessages
+        }});
+    }else{
+        next();
+    }
+}
 
 export default router;

@@ -20,6 +20,18 @@ export async function registerAccount(registrationData) {
     });
 }
 
+export async function loginAccount(loginData){
+    const { username, password } = loginData;
+    const foundAccount = getAccountByUsername(username);
+    if(foundAccount === undefined){
+        throw `An account with the username "${username}", does not exists.`
+    }
+    if(!await bcrypt.compare(password, foundAccount.password)){
+        throw "The provided password was not accepted"
+    }
+    return foundAccount
+}
+
 export function getAccounts(){
     return userDatabase;
 }

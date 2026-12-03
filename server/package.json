@@ -23,7 +23,8 @@
   "dependencies": {
     "express": "^5.3.0",
     "helmet": "^8.3.0",
-    "bcrypt": "^6.0.0"
+    "bcrypt": "^6.0.0",
+    "express-session": "^1.19.0"
   },
   "devDependencies": {
     "cross-env": "^10.1.0"

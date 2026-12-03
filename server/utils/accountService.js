@@ -29,7 +29,10 @@ export async function loginAccount(loginData){
     if(!await bcrypt.compare(password, foundAccount.password)){
         throw "The provided password was not accepted"
     }
-    return foundAccount
+    return { 
+        username: foundAccount.username,
+        email: foundAccount.email
+    };
 }
 
 export function getAccounts(){

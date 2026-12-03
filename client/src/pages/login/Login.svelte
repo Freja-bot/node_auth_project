@@ -1,5 +1,6 @@
 <script>
-  import { preventDefault } from "svelte/legacy";
+    import { get } from "svelte/store";
+    import { USERNAME } from "../../stores/sessionStore.js";
 
     let username = $state("username");
     let password = $state("password");
@@ -9,6 +10,7 @@
         event.preventDefault();
         const response = await fetch("http://localhost:8080/api/login", {
             method: "POST",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -18,7 +20,8 @@
         if(!result.data.isLoggedIn){
             errorMessages = result.data.errorMessages;
         }else{
-            errorMessages = ["Succes"];
+            USERNAME.set(result.data.profile.username);
+            errorMessages = [result.data.profile.username];
         }
     }
 </script>

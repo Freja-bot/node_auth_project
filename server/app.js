@@ -1,6 +1,7 @@
 import express from "express";
 import router from "./routers/accountRouter.js";
 import helmet from "helmet";
+import session from "express-session"
 
 const app = express();
 
@@ -8,12 +9,21 @@ app.use(helmet());
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", "http://localhost:5173");
     res.header("Access-Control-Allow-Headers", "Origin, X-request-With, Content-Type, Accept");
+    res.header("Access-Control-Allow-Credentials", "true");
     res.header("Access-Control-Allow-Methods", "GET, POST");
     if(req.method === "OPTIONS"){
         return res.sendStatus(204);
     }
     next();
 });
+
+app.use(session({
+  secret: "Wauw so safe",
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: false }
+}));
+
 app.use(express.json());
 
 app.use(router);

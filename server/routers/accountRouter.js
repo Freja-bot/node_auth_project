@@ -76,12 +76,22 @@ function validCharacterRule(req, res, next){
 }
 
 router.get("/api/users", (req, res) => {
-    res.send({data: getAccounts()})
+    console.log("test")
+    res.send({data: getAccounts()});
+});
+
+router.get("/api/users/:username", (req, res) => {
+    if(!req.session.profile){
+        console.log("no session")
+    }
+    console.log(req.params.username)
+    res.send({data: `test: ${req.params.username}`});
 });
 
 router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
     try {
         const profile = await loginAccount(req.body.data);
+        req.session.profile = profile;
         res.status(201).send({data: {
             isLoggedIn: true,
             profile: profile

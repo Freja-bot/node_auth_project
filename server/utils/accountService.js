@@ -21,7 +21,6 @@ export async function registerAccount(registrationData) {
 }
 
 export async function loginAccount(loginData){
-    console.log(loginData)
     const { username, password } = loginData;
     const foundAccount = queryAccountByUsername(username);
     if(foundAccount === undefined){
@@ -42,7 +41,6 @@ export function getAccounts(){
 
 export function getAccountByUsername(username){
     const foundAccount = queryAccountByUsername(username);
-    console.log(foundAccount)
     if(foundAccount === undefined){
         throw `An account with the username "${username}", does not exists.`
     }else{

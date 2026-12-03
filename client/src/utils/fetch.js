@@ -20,13 +20,11 @@ export async function fetchPost(domain, body, options) {
         },
         body: JSON.stringify({data: body})
     }
-    console.log(requestOptions.body)
     if(options){
         if(options.withCredentials){
             requestOptions.credentials = "include"
         }
     }
-    console.log(requestOptions.body)
     const response = await fetch(`http://localhost:8080/api/${domain}`, requestOptions);
     const result = await response.json();
     return result;

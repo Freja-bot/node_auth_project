@@ -1,21 +1,16 @@
 <script>
     import { USERNAME } from "../../stores/sessionStore.js";
 
+    import { fetchPost } from "../../utils/fetch.js";
+
     let username = $state("username");
     let password = $state("password");
     let errorMessages = $state([]);
 
     async function login(event){
         event.preventDefault();
-        const response = await fetch("http://localhost:8080/api/login", {
-            method: "POST",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({data: { username, password }})
-        });
-        const result = await response.json();
+        const result = await fetchPost("login", { username, password }, {withCredentials: true});
+        console.log(result)
         if(!result.data.isLoggedIn){
             errorMessages = result.data.errorMessages;
         }else{

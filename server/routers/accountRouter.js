@@ -105,6 +105,8 @@ router.get("/api/users/:username", (req, res) => {
 });
 
 router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
+    console.log("login start")
+    console.log(req.body)
     try {
         const profile = await loginAccount(req.body.data);
         req.session.username = profile.username;
@@ -113,6 +115,8 @@ router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
             username: profile.username
         }});
     }catch(err){
+        console.log("got erro")
+        console.log(err)
         res.status(401).send({data: {
             isLoggedIn: false,
             errorMessages: [err]

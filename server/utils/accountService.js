@@ -9,7 +9,7 @@ import bcrypt from "bcrypt";
 
 export async function registerAccount(registrationData) {
     const { username, email, password } = registrationData;
-    if(getAccountByUsername(username) !== undefined){
+    if(queryAccountByUsername(username) !== undefined){
         throw `An account with the username "${username}", already exists.`
     }
     userDatabase.push({
@@ -21,12 +21,11 @@ export async function registerAccount(registrationData) {
 }
 
 export async function loginAccount(loginData){
+    console.log(loginData)
     const { username, password } = loginData;
-    let foundAccount
-    try {
-        foundAccount = queryAccountByUsername(username);
-    }catch(err){
-        throw err;
+    const foundAccount = queryAccountByUsername(username);
+    if(foundAccount === undefined){
+        throw `An account with the username "${username}", does not exists.`
     }
     if(!await bcrypt.compare(password, foundAccount.password)){
         throw "The provided password was not accepted"
@@ -43,6 +42,7 @@ export function getAccounts(){
 
 export function getAccountByUsername(username){
     const foundAccount = queryAccountByUsername(username);
+    console.log(foundAccount)
     if(foundAccount === undefined){
         throw `An account with the username "${username}", does not exists.`
     }else{

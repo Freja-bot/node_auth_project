@@ -1,4 +1,6 @@
 <script>
+    import { fetchPost } from "../../utils/fetch.js";
+
     let username = $state("username");
     let email = $state("email@example.com");
     let password = $state("password");
@@ -8,14 +10,7 @@
 
     async function register(event){
         event.preventDefault();
-        const response = await fetch("http://localhost:8080/api/users", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({data: { username, email, password, repeatPassword }})
-        });
-        const result = await response.json();
+        const result = await fetchPost("users", { username, email, password, repeatPassword });
         if(!result.data.isRegistered){
             errorMessages = result.data.errorMessages;
         }else{

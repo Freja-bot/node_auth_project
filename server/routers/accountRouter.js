@@ -1,5 +1,5 @@
 import Router from "express"
-import { registerAccount, getAccounts, loginAccount } from "../utils/accountService.js";
+import { registerAccount, getAccounts, loginAccount, getAccountByUsername } from "../utils/accountService.js";
 
 const router = Router();
 
@@ -81,23 +81,39 @@ router.get("/api/users", (req, res) => {
 });
 
 router.get("/api/users/:username", (req, res) => {
-    if(!req.session.profile){
-        console.log("no session")
+    console.log("api/user/something was called")
+    if(!req.session.username || req.session.username !== req.params.username){
+        console.log(`path: ${req.params.username}`)
+        console.log(req.session.username)
+        return res.status(401).send({data: {
+            isLoggedIn: false,
+            errorMessages: ["No valid profile was found for your session. Please log in again"]
+        }});
     }
-    console.log(req.params.username)
-    res.send({data: `test: ${req.params.username}`});
+    try{
+        const profile = getAccountByUsername(req.session.username);
+        res.send({data: {
+                isLoggedIn: true,
+                profile: profile
+            }});
+    }catch(err){
+        res.status(401).send({data: {
+            isLoggedIn: false,
+            errorMessages: [err]
+        }});
+    }
 });
 
 router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
     try {
         const profile = await loginAccount(req.body.data);
-        req.session.profile = profile;
+        req.session.username = profile.username;
         res.status(201).send({data: {
             isLoggedIn: true,
-            profile: profile
+            username: profile.username
         }});
     }catch(err){
-        res.status(404).send({data: {
+        res.status(401).send({data: {
             isLoggedIn: false,
             errorMessages: [err]
         }});

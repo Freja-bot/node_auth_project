@@ -1,5 +1,4 @@
 <script>
-    import { get } from "svelte/store";
     import { USERNAME } from "../../stores/sessionStore.js";
 
     let username = $state("username");
@@ -20,8 +19,8 @@
         if(!result.data.isLoggedIn){
             errorMessages = result.data.errorMessages;
         }else{
-            USERNAME.set(result.data.profile.username);
-            errorMessages = [result.data.profile.username];
+            $USERNAME = result.data.username;
+            errorMessages = [result.data.username];
         }
     }
 </script>

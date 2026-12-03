@@ -1,1 +1,30 @@
-<h1>private user page</h1>
+<script>
+    import { navigate } from "svelte-routing";
+
+    import { USERNAME } from "../../stores/sessionStore";
+
+    import { fetchGet } from "../../utils/fetch.js";
+
+    let user = {};
+    console.log(`frontend: ${$USERNAME}`)
+    if($USERNAME === null){
+        navigate("/login", { replace: true });
+    }else{
+    
+        async function getAccount(){
+            const result = await fetchGet("users", {pathParameter: $USERNAME});
+            if(!result.isLoggedIn){
+                console.log(result)
+                navigate("/login", { replace: true });
+            }else{
+                user.username = result.profile.username;
+                user.email = result.profile.email;
+            }
+        }
+        getAccount();
+    }
+</script>
+{#if user }
+<h1>Welcome {user.username}!</h1>
+<p>Your registered email is: {user.email}</p>
+{/if}

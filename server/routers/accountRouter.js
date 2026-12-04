@@ -116,6 +116,27 @@ router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
     }
 });
 
+router.get("/api/sessions", (req, res) => {
+    if(!req.session.username){
+        return res.status(401).send({data: {
+            isLoggedIn: false,
+            errorMessages: ["No valid profile was found for your session. Please log in again"]
+        }});
+    }
+    try{
+        const profile = getAccountByUsername(req.session.username);
+        res.send({data: {
+                isLoggedIn: true,
+                username: profile.username
+            }});
+    }catch(err){
+        res.status(401).send({data: {
+            isLoggedIn: false,
+            errorMessages: [err]
+        }});
+    }
+});
+
 function emptyFieldLoginRule(req, res, next) {
     const { username, password } = req.body.data ?? {};
     const errorMessages = [];

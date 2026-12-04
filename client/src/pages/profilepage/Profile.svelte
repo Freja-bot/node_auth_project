@@ -5,7 +5,7 @@
 
     import { fetchGet } from "../../utils/fetch.js";
 
-    let user = {};
+    let user = $state(null);
     console.log(`frontend: ${$USERNAME}`)
     if($USERNAME === null){
         navigate("/login", { replace: true });
@@ -17,8 +17,10 @@
                 console.log(result)
                 navigate("/login", { replace: true });
             }else{
-                user.username = result.profile.username;
-                user.email = result.profile.email;
+                user = {
+                    username: result.profile.username,
+                    email: result.profile.email
+                }
             }
         }
         getAccount();

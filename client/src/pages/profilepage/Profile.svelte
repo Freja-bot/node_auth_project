@@ -6,7 +6,7 @@
     import { fetchGet } from "../../utils/fetch.js";
 
     let user = $state(null);
-    console.log(`frontend: ${$USERNAME}`)
+    
     if($USERNAME === null){
         navigate("/login", { replace: true });
     }else{
@@ -14,7 +14,6 @@
         async function getAccount(){
             const result = await fetchGet("users", {pathParameter: $USERNAME});
             if(!result.isLoggedIn){
-                console.log(result)
                 navigate("/login", { replace: true });
             }else{
                 user = {

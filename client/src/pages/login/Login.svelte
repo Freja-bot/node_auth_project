@@ -10,7 +10,6 @@
     async function login(event){
         event.preventDefault();
         const result = await fetchPost("login", { username, password }, {withCredentials: true});
-        console.log(result)
         if(!result.data.isLoggedIn){
             errorMessages = result.data.errorMessages;
         }else{

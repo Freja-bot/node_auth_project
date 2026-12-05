@@ -12,7 +12,13 @@
     }else{
     
         async function getAccount(){
-            const result = await fetchGet("users", {pathParameter: $USERNAME});
+            let result;
+            try{
+                result = await fetchGet("users", {pathParameter: $USERNAME});
+            }catch(err){
+                console.log(err);
+                return navigate("/login", { replace: true });
+            }
             if(!result.isLoggedIn){
                 navigate("/login", { replace: true });
             }else{

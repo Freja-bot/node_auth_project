@@ -2,6 +2,7 @@ import express from "express";
 import router from "./routers/accountRouter.js";
 import helmet from "helmet";
 import session from "express-session"
+import { rateLimit } from 'express-rate-limit';
 
 const app = express();
 
@@ -15,13 +16,24 @@ app.use((req, res, next) => {
         return res.sendStatus(204);
     }
     next();
-});
+});//
 
 app.use(session({
   secret: "Wauw so safe",
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false }
+  cookie: { 
+    secure: false,
+    maxAge: 30 * 60 * 1000
+    }
+}));
+//
+app.use(rateLimit({
+    windowMs: 15 * 60 * 1000,
+	limit: 70,
+	standardHeaders: 'draft-8',
+	legacyHeaders: false,
+	ipv6Subnet: 56,
 }));
 
 app.use(express.json());

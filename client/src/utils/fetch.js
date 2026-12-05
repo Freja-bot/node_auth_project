@@ -8,6 +8,17 @@ export async function fetchGet(domain, options){
     const response = await fetch(url, {
         credentials: "include"
     });
+    if(!response.ok){
+        let errorMessage = "Website did not respond as expecetd. Please try agian later.";
+        if(response.status === 429){
+            errorMessage = "The webiste has been recieved to manny request from your device. Please try again in 15 minutes.";
+        }else if(response.status === 401){
+            errorMessage = "Please login to see this content.";
+        }else if(response.status === 500){
+            errorMessage = "Some of the core features of the website are down. Please come back later and try again";
+        }
+        throw errorMessage;
+    }
     const result = await response.json();
     return result.data;
 }

@@ -1,12 +1,25 @@
+import 'dotenv/config';
 import Router from "express"
 import { registerAccount, getAccounts, loginAccount, getAccountByUsername } from "../utils/accountService.js";
+import { sendMail } from "../utils/mailService.js";
 
 const router = Router();
 
 router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule, async (req, res) => {
     try{
         await registerAccount(req.body.data);
-         res.status(201).send({data: {isRegistered: true}});
+        await sendMail(
+            req.body.data.email,
+            "Welcome to your personal email viewer",
+            `Dear ${req.body.data.username},
+            
+            We would like to welcome you to your safe email viewer, where you can sefly view your email as much as you like.
+            You can view your email at any time, by visiting ${process.env.FORNTEND_BASE_URL} and loggin into your account
+            We hope you enjoy the experience :)
+            
+            And thank you, for trusing us with your private email.`
+            );
+        res.status(201).send({data: {isRegistered: true}});
     }catch(err){
         res.status(409).send({data: {
             isRegistered: false,

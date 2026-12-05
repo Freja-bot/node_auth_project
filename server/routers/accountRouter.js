@@ -6,7 +6,6 @@ import { sendMail } from "../utils/mailService.js";
 const router = Router();
 
 router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule, async (req, res) => {
-    console.log(req.body)
     try{
         await registerAccount(req.body.data);
         await sendMail(
@@ -28,7 +27,6 @@ router.post("/api/users", emptyFieldRule, validCharacterRule, repeatPasswordRule
         });
         res.status(201).send({data: {isRegistered: true}});
     }catch(err){
-        console.log(err)
         res.status(409).send({data: {
             isRegistered: false,
             errorMessages: [err]

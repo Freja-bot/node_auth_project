@@ -12,7 +12,6 @@ export async function registerAccount(registrationData) {
     try{
         db.prepare("INSERT INTO accounts (username, email, password) VALUES(?, ?, ?)").run(username, email, hashedPassword);
     }catch(err){
-        console.log(err)
         let message = "Something went wrong";
         if(err?.errcode == 2067){
             if(err?.message.includes("username")){

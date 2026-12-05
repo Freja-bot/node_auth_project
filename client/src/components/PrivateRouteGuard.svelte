@@ -10,20 +10,19 @@
     let isAuthorized = $state(false);
 
         async function getAccount(){
-            let result;
         try {
-            result = await fetchGet("sessions");
-        }catch(err){
-            console.log(err);
-            navigate("/login", { replace: true });
-            return;
-        }
-        if(!result.isLoggedIn){
+            const result = await fetchGet("sessions");
+            if(!result.isLoggedIn){
             $USERNAME = null;
             navigate("/login", { replace: true });
         }else{
             $USERNAME = result.username;
             isAuthorized = true;
+        }
+        }catch(err){
+            console.log(err);
+            navigate("/login", { replace: true });
+            return;
         }
     }
     onMount(() => {

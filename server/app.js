@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from "express";
 import router from "./routers/accountRouter.js";
 import helmet from "helmet";
@@ -7,8 +8,9 @@ import { rateLimit } from 'express-rate-limit';
 const app = express();
 
 app.use(helmet());
+console.log(process.env.PORT)
 app.use((req, res, next) => {
-    res.header("Access-Control-Allow-Origin", "http://localhost:5173");
+    res.header("Access-Control-Allow-Origin", process.env.FORNTEND_BASE_URL);
     res.header("Access-Control-Allow-Headers", "Origin, X-request-With, Content-Type, Accept");
     res.header("Access-Control-Allow-Credentials", "true");
     res.header("Access-Control-Allow-Methods", "GET, POST");
@@ -19,7 +21,7 @@ app.use((req, res, next) => {
 });//
 
 app.use(session({
-  secret: "Wauw so safe",
+  secret: process.env.SESSION_KEY,
   resave: false,
   saveUninitialized: false,
   cookie: { 

@@ -12,20 +12,19 @@
     }else{
     
         async function getAccount(){
-            let result;
             try{
-                result = await fetchGet("users", {pathParameter: $USERNAME});
+                const result = await fetchGet("users", {pathParameter: $USERNAME});
+                if(!result.isLoggedIn){
+                    navigate("/login", { replace: true });
+                }else{
+                    user = {
+                        username: result.profile.username,
+                        email: result.profile.email
+                    }
+                }
             }catch(err){
                 console.log(err);
                 return navigate("/login", { replace: true });
-            }
-            if(!result.isLoggedIn){
-                navigate("/login", { replace: true });
-            }else{
-                user = {
-                    username: result.profile.username,
-                    email: result.profile.email
-                }
             }
         }
         getAccount();

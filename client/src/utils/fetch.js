@@ -1,12 +1,17 @@
+import { get } from "svelte/store";
+import { BASE_URL } from "../stores/environtmentStore.js";
+const baseUrl = get(BASE_URL);
 export async function fetchGet(domain, options){
-    let url = `http://localhost:8080/api/${domain}`;
+    console.log(baseUrl)
+    let url = `${baseUrl}/api/${domain}`;
     if(options){
         if(options.pathParameter){
             url += `/${options.pathParameter}`;
         }
     }
+    let response;
     try{
-        const response = await fetch(url, {
+        response = await fetch(url, {
             credentials: "include"
         });
     }catch(err){
@@ -41,7 +46,7 @@ export async function fetchPost(domain, body, options) {
             requestOptions.credentials = "include"
         }
     }
-    const response = await fetch(`http://localhost:8080/api/${domain}`, requestOptions);
+    const response = await fetch(`${baseUrl}/api/${domain}`, requestOptions);
     const result = await response.json();
     return result;
 }

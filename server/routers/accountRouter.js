@@ -118,6 +118,7 @@ router.get("/api/logout", (req, res) => {
     }
     try{
         req.session.destroy();
+        res.clearCookie("public_username");
         res.send({data: {
                 isAuthenticated: true,
             }});
@@ -133,6 +134,11 @@ router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
     try {
         const profile = await loginAccount(req.body.data);
         req.session.username = profile.username;
+        res.cookie("public_username", profile.username, {
+            maxAge: 30 * 60 * 1000,
+            secure: false,
+            httpOnly: false
+        });
         res.status(201).send({data: {
             isLoggedIn: true,
             username: profile.username

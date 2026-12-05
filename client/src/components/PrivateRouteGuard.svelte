@@ -5,6 +5,7 @@
     import { USERNAME } from "../stores/sessionStore";
 
     import { fetchGet } from "../utils/fetch.js";
+    import { sendNotification } from "../utils/notify.js";
 
     let {children} = $props();
     let isAuthorized = $state(false);
@@ -13,14 +14,15 @@
         try {
             const result = await fetchGet("sessions");
             if(!result.isLoggedIn){
-            $USERNAME = null;
-            navigate("/login", { replace: true });
-        }else{
-            $USERNAME = result.username;
-            isAuthorized = true;
-        }
+                $USERNAME = null;
+                throw {messages: ["Please login to see this content."], type: "warning"}
+                navigate("/login", { replace: true });
+            }else{
+                $USERNAME = result.username;
+                isAuthorized = true;
+            }
         }catch(err){
-            console.log(err);
+            err.messages.forEach(message => {sendNotification(message, err.type)});
             navigate("/login", { replace: true });
             return;
         }

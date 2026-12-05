@@ -2,6 +2,7 @@
     import { USERNAME } from "../../stores/sessionStore.js";
 
     import { fetchPost } from "../../utils/fetch.js";
+    import { sendNotification } from "../../utils/notify.js";
 
     let username = $state("username");
     let password = $state("password");
@@ -9,12 +10,18 @@
 
     async function login(event){
         event.preventDefault();
-        const result = await fetchPost("login", { username, password }, {withCredentials: true});
-        if(!result.data.isLoggedIn){
-            errorMessages = result.data.errorMessages;
-        }else{
-            $USERNAME = result.data.username;
-            errorMessages = [result.data.username];
+        try{
+            const result = await fetchPost("login", { username, password }, {withCredentials: true});
+            if(!result.data.isLoggedIn){
+                errorMessages = result.data.errorMessages;
+                throw {messages: result.data.errorMessages, type: "warning"}
+            }else{
+                $USERNAME = result.data.username;
+                sendNotification(`Welcome ${result.data.username}`, "info")
+                errorMessages = [`Welcome ${result.data.username}`];
+            }
+        }catch(err){
+            err.messages.forEach(message => {sendNotification(message, err.type)});
         }
     }
 </script>

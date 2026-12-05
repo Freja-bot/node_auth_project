@@ -1,5 +1,6 @@
 <script>
     import { fetchPost } from "../../utils/fetch.js";
+    import { sendNotification } from "../../utils/notify.js";
 
     let username = $state("username");
     let email = $state("email@example.com");
@@ -10,11 +11,18 @@
 
     async function register(event){
         event.preventDefault();
-        const result = await fetchPost("users", { username, email, password, repeatPassword });
-        if(!result.data.isRegistered){
-            errorMessages = result.data.errorMessages;
-        }else{
-            errorMessages = ["success"];
+        try{
+            const result = await fetchPost("users", { username, email, password, repeatPassword });
+            if(!result.data.isRegistered){
+                errorMessages = result.data.errorMessages;
+                throw {messages: result.data.errorMessages, type: "warning"}
+            }else{
+                throw {messages: ["Welcome onboard!"], type: "info"}
+                errorMessages = ["Welcome onboard!"];
+            }
+        }catch(err){
+            console.log(err)
+            err.messages.forEach(message => {sendNotification(message, err.type)});
         }
     }
 </script>

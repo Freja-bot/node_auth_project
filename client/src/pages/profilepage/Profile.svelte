@@ -4,6 +4,7 @@
     import { USERNAME } from "../../stores/sessionStore";
 
     import { fetchGet } from "../../utils/fetch.js";
+    import { sendNotification } from "../../utils/notify.js";
 
     let user = $state(null);
     
@@ -15,6 +16,7 @@
             try{
                 const result = await fetchGet("users", {pathParameter: $USERNAME});
                 if(!result.isLoggedIn){
+                    throw {messages: ["Please login to see this content.test"], type: "warning"}
                     navigate("/login", { replace: true });
                 }else{
                     user = {
@@ -23,7 +25,7 @@
                     }
                 }
             }catch(err){
-                console.log(err);
+                err.messages.forEach(message => {sendNotification(message, err.type)});
                 return navigate("/login", { replace: true });
             }
         }

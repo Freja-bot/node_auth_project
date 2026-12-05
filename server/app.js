@@ -8,7 +8,6 @@ import { rateLimit } from 'express-rate-limit';
 const app = express();
 
 app.use(helmet());
-console.log(process.env.PORT)
 app.use((req, res, next) => {
     res.header("Access-Control-Allow-Origin", process.env.FORNTEND_BASE_URL);
     res.header("Access-Control-Allow-Headers", "Origin, X-request-With, Content-Type, Accept");

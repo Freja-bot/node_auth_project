@@ -16,7 +16,7 @@
             try{
                 const result = await fetchGet("users", {pathParameter: $USERNAME});
                 if(!result.isLoggedIn){
-                    throw {messages: ["Please login to see this content.test"], type: "warning"}
+                    throw {messages: ["Please login to see this content."], type: "warning"}
                     navigate("/login", { replace: true });
                 }else{
                     user = {

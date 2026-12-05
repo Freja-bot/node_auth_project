@@ -109,6 +109,26 @@ router.get("/api/users/:username", (req, res) => {
     }
 });
 
+router.get("/api/logout", (req, res) => {
+    if(!req.session.username){
+        return res.status(401).send({data: {
+            isAuthenticated: false,
+            errorMessages: ["No valid profile was found for your session. Please log in again"]
+        }});
+    }
+    try{
+        req.session.destroy();
+        res.send({data: {
+                isAuthenticated: true,
+            }});
+    }catch(err){
+        res.status(401).send({data: {
+            isAuthenticated: false,
+            errorMessages: ["Something went wrong with your session. Please login again"]
+        }});
+    }
+});
+
 router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
     try {
         const profile = await loginAccount(req.body.data);

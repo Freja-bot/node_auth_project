@@ -1,4 +1,5 @@
 <script>
+  import { navigate } from "svelte-routing";
     import { fetchPost } from "../../utils/fetch.js";
     import { sendNotification } from "../../utils/notify.js";
 
@@ -12,13 +13,14 @@
     async function register(event){
         event.preventDefault();
         try{
-            const result = await fetchPost("users", { username, email, password, repeatPassword });
+            const result = await fetchPost("users", { username, email, password, repeatPassword }, {withCredentials: true});
             if(!result.data.isRegistered){
                 errorMessages = result.data.errorMessages;
                 throw {messages: errorMessages, type: "warning"}
             }else{
-                throw {messages: ["Welcome onboard!"], type: "info"}
+                sendNotification("Welcome onboard!", "info");
                 errorMessages = ["Welcome onboard!"];
+                navigate("/profile", { replace: true });
             }
         }catch(err){
             err.messages.forEach(message => {sendNotification(message, err.type)});

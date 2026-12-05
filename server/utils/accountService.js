@@ -10,8 +10,9 @@ export async function registerAccount(registrationData) {
         throw "password could not be safely saved. Please try a different one";
     }
     try{
-        db.prepare("INSERT INTO accounts username, email, password VALUES(?, ?, ?)").run(username, email, hashedPassword);
+        db.prepare("INSERT INTO accounts (username, email, password) VALUES(?, ?, ?)").run(username, email, hashedPassword);
     }catch(err){
+        console.log(err)
         let message = "Something went wrong";
         if(err?.errcode == 2067){
             if(err?.message.includes("username")){
@@ -39,9 +40,7 @@ export async function loginAccount(loginData){
     if(!await bcrypt.compare(password, foundAccount.password)){
         throw "The provided password was not accepted"
     }
-    return { 
-        username: foundAccount.username
-    };
+    return foundAccount.username;
 }
 
 export function getAccountByUsername(username){

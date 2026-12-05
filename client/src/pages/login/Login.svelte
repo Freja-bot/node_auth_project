@@ -1,4 +1,5 @@
 <script>
+  import { navigate } from "svelte-routing";
     import { USERNAME } from "../../stores/sessionStore.js";
 
     import { fetchPost } from "../../utils/fetch.js";
@@ -19,6 +20,7 @@
                 $USERNAME = result.data.username;
                 sendNotification(`Welcome ${result.data.username}`, "info")
                 errorMessages = [`Welcome ${result.data.username}`];
+                navigate("/profile", { replace: true })
             }
         }catch(err){
             err.messages.forEach(message => {sendNotification(message, err.type)});

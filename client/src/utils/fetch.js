@@ -5,9 +5,14 @@ export async function fetchGet(domain, options){
             url += `/${options.pathParameter}`;
         }
     }
-    const response = await fetch(url, {
-        credentials: "include"
-    });
+    try{
+        const response = await fetch(url, {
+            credentials: "include"
+        });
+    }catch(err){
+        console.log(err);
+        throw "Some of the core features of the website are down. Please come back later and try again";
+    }
     if(!response.ok){
         let errorMessage = "Website did not respond as expecetd. Please try agian later.";
         if(response.status === 429){
@@ -15,7 +20,7 @@ export async function fetchGet(domain, options){
         }else if(response.status === 401){
             errorMessage = "Please login to see this content.";
         }else if(response.status === 500){
-            errorMessage = "Some of the core features of the website are down. Please come back later and try again";
+            errorMessage = "Something went wrong. Please try again";
         }
         throw errorMessage;
     }

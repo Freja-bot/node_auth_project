@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import Router from "express"
-import { registerAccount, getAccounts, loginAccount, getAccountByUsername } from "../utils/accountService.js";
+import { registerAccount, loginAccount, getAccountByUsername } from "../utils/accountService.js";
 import { sendMail } from "../utils/mailService.js";
 
 const router = Router();
@@ -87,10 +87,6 @@ function validCharacterRule(req, res, next){
         next();
     }
 }
-
-router.get("/api/users", (req, res) => {
-    res.send({data: getAccounts()});
-});
 
 router.get("/api/users/:username", (req, res) => {
     if(!req.session.username || req.session.username !== req.params.username){

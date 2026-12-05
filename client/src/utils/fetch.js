@@ -51,13 +51,10 @@ export async function fetchPost(domain, body, options) {
     }catch(err){
         throw {messages: ["Some of the core features of the website are down. Please come back later and try again"]};
     }
-    if(!response.ok && response.status !== 401){
+    if(!response.ok && response.status !== 401 && response.status !== 409){
         const error = {messages: ["Website did not respond as expected. Please try agian later."]}
         if(response.status === 429){
             error.messages = ["The webiste has been recieved to manny request from your device. Please try again in 15 minutes."];
-        }else if(response.status === 409){
-            error.messages = ["A user with that name already exists"];
-            error.type = "warning";
         }else if(response.status === 500){
             error.messages = ["Something went wrong. Please try again"];
         }

@@ -15,13 +15,12 @@
             const result = await fetchPost("users", { username, email, password, repeatPassword });
             if(!result.data.isRegistered){
                 errorMessages = result.data.errorMessages;
-                throw {messages: result.data.errorMessages, type: "warning"}
+                throw {messages: errorMessages, type: "warning"}
             }else{
                 throw {messages: ["Welcome onboard!"], type: "info"}
                 errorMessages = ["Welcome onboard!"];
             }
         }catch(err){
-            console.log(err)
             err.messages.forEach(message => {sendNotification(message, err.type)});
         }
     }

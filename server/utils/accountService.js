@@ -1,28 +1,38 @@
-const userDatabase = [{
-    id: 1,
-    username: "Freja",
-    email: "freja@email.com",
-    password: "$2b$14$q9ZsubLtqbCvHVGsx/i1cO9mBAfhMylFqkpBUJ0s21yzlSm6jC77m" // Secret123!
-}];
-
+import db from "../database/connection.js";
 import bcrypt from "bcrypt";
 
 export async function registerAccount(registrationData) {
     const { username, email, password } = registrationData;
-    if(queryAccountByUsername(username) !== undefined){
-        throw `An account with the username "${username}", already exists.`
+    let hashedPassword;
+    try{
+        hashedPassword = await bcrypt.hash(password, 14);
+    }catch(err){
+        throw "password could not be safely saved. Please try a different one";
     }
-    userDatabase.push({
-        id: genreateId(),
-        username,
-        email,
-        password: await bcrypt.hash(password, 14)
-    });
+    try{
+        db.prepare("INSERT INTO accounts username, email, password VALUES(?, ?, ?)").run(username, email, hashedPassword);
+    }catch(err){
+        let message = "Something went wrong";
+        if(err?.errcode == 2067){
+            if(err?.message.includes("username")){
+                message = `A user with the username ${username} already exists`;
+            }else if(err?.message.includes("email")){
+                message = `A user has already registered ${email}`;
+            }
+        }
+        throw message
+    }
 }
 
 export async function loginAccount(loginData){
     const { username, password } = loginData;
-    const foundAccount = queryAccountByUsername(username);
+    let foundAccount;
+    try{
+        foundAccount = db.prepare("SELECT username, password FROM accounts WHERE username = ?").get(username);
+    }catch(err){
+        throw "Something went wrong loggin in";
+    }
+    
     if(foundAccount === undefined){
         throw `An account with the username "${username}", does not exists.`
     }
@@ -35,12 +45,13 @@ export async function loginAccount(loginData){
     };
 }
 
-export function getAccounts(){
-    return userDatabase;
-}
-
 export function getAccountByUsername(username){
-    const foundAccount = queryAccountByUsername(username);
+    let foundAccount;
+    try{
+        foundAccount = db.prepare("SELECT username, email FROM accounts WHERE username = ?").get(username);
+    }catch(err){
+        throw "Something went wrong collection your account";
+    }
     if(foundAccount === undefined){
         throw `An account with the username "${username}", does not exists.`
     }else{
@@ -49,12 +60,4 @@ export function getAccountByUsername(username){
             email: foundAccount.email
         };
     }
-}
-
-function queryAccountByUsername(username){
-    return userDatabase.find(user => user.username === username);
-}
-
-function genreateId(){
-    return userDatabase.length + 1;
 }

@@ -40,8 +40,7 @@ export async function loginAccount(loginData){
         throw "The provided password was not accepted"
     }
     return { 
-        username: foundAccount.username,
-        email: foundAccount.email
+        username: foundAccount.username
     };
 }
 

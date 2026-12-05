@@ -132,16 +132,16 @@ router.get("/api/logout", (req, res) => {
 
 router.post("/api/login", emptyFieldLoginRule, async (req, res) => {
     try {
-        const profile = await loginAccount(req.body.data);
-        req.session.username = profile.username;
-        res.cookie("public_username", profile.username, {
+        const username = await loginAccount(req.body.data);
+        req.session.username = username;
+        res.cookie("public_username", username, {
             maxAge: 30 * 60 * 1000,
             secure: false,
             httpOnly: false
         });
         res.status(201).send({data: {
             isLoggedIn: true,
-            username: profile.username
+            username: username
         }});
     }catch(err){
         res.status(401).send({data: {
